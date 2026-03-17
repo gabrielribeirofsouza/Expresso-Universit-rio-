@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+.container {
+  min-height: 100vh;
+  max-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+font-family: 'Inter';
+  background: linear-gradient(
+    180deg,
+    #1e7f43,
+    #1f5fa6
+  );
+
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  max-height: 550px;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  padding-bottom: 5px;
+}
+
+
+
+
+/* TITULO */
+
+.title {
+  text-align: center;
+  margin: 25px 0;
+  color: #1e7f43;
+  font-size: 18px;
+  font-weight: 600;
+  
+}
+
+/* BOXES */
+
+.box {
+  margin: 10px 20px;
+  padding: 15px;
+  border-radius: 15px;
+  background: #f7f7f7;
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+  background-color: rgba(128, 128, 128, 0.124);
+}
+.boxPassword{
+    padding: 15px;
+    margin: 0px 20px;
+  border-radius: 15px;
+  background: #f7f7f7;
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+}
+.box h3 {
+  margin-bottom: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  font-family: 'Inter';
+}
+
+/* FOTO */
+
+.photoRow {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin: 7px 0;
+}
+
+.smallAvatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 40px;
+}
+
+.uploadButton {
+ background: linear-gradient(
+    130deg,
+    #1e7f43,
+    #1f5fa6
+  );
+  color: white;
+  padding: 10px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.uploadButton span {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.helperText {
+  font-size: 13px;
+  color: #555;
+}
+
+/* INPUTS */
+
+.boxPassword label {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.boxPassword input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+/* BOTÃO */
+
+.submitButton {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(
+    130deg,
+    #1e7f43,
+    #1f5fa6
+  );
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.submitButton:hover {
+  opacity: 0.9;
+}
+
+/* FOOTER */
+

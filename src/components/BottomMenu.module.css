@@ -6,7 +6,11 @@
   width: calc(100% - 24px);
   max-width: 420px;
 
-  background: linear-gradient(90deg, #5f2dbd, #7f5bd8);
+  background: linear-gradient(
+  90deg,
+  #1e7f43,
+  #1f5fa6
+);
   border-radius: 24px;
 
   display: flex;
