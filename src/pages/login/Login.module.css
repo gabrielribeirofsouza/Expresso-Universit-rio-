@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+*{
+    margin: 0;
+}
+.container {
+  min-height: 100vh;
+ background: linear-gradient(
+  180deg,
+  #1e7f43 0%,
+  #ffffff 45%,
+  #1f5fa6 100%
+);
+  display: flex;
+  
+  justify-content: center;
+  align-items: center;
+  padding: 10px 20px;
+}
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff86;
+  border-radius: 24px;
+  padding: 1px 24px 32px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.brasaoWrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.brasao {
+  width: 180px;
+  height: auto;
+  object-fit: contain;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.backButton {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+
+
+.titleWrapper > h1 {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  font-family: 'Montserrat';
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.inputGroup label {
+  font-size: 14px;
+  margin-bottom: 6px;
+  display: block;
+  color: #333;
+}
+
+.inputWrapper {
+  display: flex;
+  align-items: center;
+  background: #f6f6f6;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.inputIcon {
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.inputWrapper input {
+  border: none;
+  background: transparent;
+  flex: 1;
+  font-size: 16px;
+  outline: none;
+}
+
+.eyeButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.submitButton {
+  margin-top: 8px;
+  height: 52px;
+  border-radius: 26px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+ background: linear-gradient(
+  90deg,
+  #1e7f43,
+  #1f5fa6
+);
+  cursor: pointer;
+}
+
+.submitButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.forgotPassword {
+  background: none;
+  border: none;
+  color: #333;
+  text-decoration: underline;
+  font-size: 14px;
+  cursor: pointer;
+}
