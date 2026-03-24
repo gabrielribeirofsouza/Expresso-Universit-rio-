@@ -8,6 +8,7 @@ import { AuthProvider } from './store/context/AuthContext.jsx'
 import Home from './pages/home/Home.jsx'
 import Event from './pages/eventSection/Event.jsx'
 import Profile from './pages/profile/Profile.jsx'
+import UserProvider from './store/context/UserContext.jsx'
 
 
 
@@ -32,7 +33,9 @@ const router = createBrowserRouter([
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <AuthProvider>
-      <RouterProvider router={router}/>
+      <UserProvider>
+        <RouterProvider router={router}/>
+      </UserProvider>
     </AuthProvider>
   </StrictMode>,
 )

@@ -1,42 +1,60 @@
 import BottomMenu from "../../components/BottomMenu";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import styles from "./Profile.module.css";
+import { useContextUser } from "../../store/context/UserContext";
 
 function Profile() {
-  const [preview, setPreview] = useState("https://i.pravatar.cc/150?img=32");
+  const {user, updateAvatar, updatePassword} = useContextUser()
 
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const [preview, setPreview] = useState(user?.avatar || "https://i.pravatar.cc/150?img=32");
+  
+  const [newPassword, setNewPassword] = useState('')
+  const [currentPassword, setCurrentPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+
+  useEffect(() => {
+  if (user?.avatar) {
+    setPreview(user.avatar);
+  }
+}, [user]);
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
-    if (file) {
-      const imageUrl = URL.createObjectURL(file);
-      setPreview(imageUrl);
-    }
-  };
+    if (!file) return;
+
+    const reader = new FileReader(); //torna base64
+    reader.onloadend = () => {
+      updateAvatar(reader.result);
+    };
+    reader.readAsDataURL(file);
+};
 
   const handleSubmit = (e) => {
-    e.preventDefault();
+      e.preventDefault();
 
-    if (newPassword !== confirmPassword) {
-      alert("As senhas não coincidem");
-      return;
-    }
+      if (newPassword !== confirmPassword) {
+        alert("As senhas não coincidem");
+        return;
+      }
 
-    if (newPassword.length < 8) {
-      alert("A senha deve ter no mínimo 8 caracteres");
-      return;
-    }
+      if (newPassword.length < 8) {
+        alert("A senha deve ter no mínimo 8 caracteres");
+        return;
+      }
 
-    console.log({
-      currentPassword,
-      newPassword,
-    });
+      const success = updatePassword(currentPassword, newPassword); 
 
-    alert("Senha atualizada (simulação)");
+      if (!success) {
+        alert("Senha atual incorreta");
+        return;
+      } // testa o retorno do context
+
+      alert("Senha atualizada com sucesso");
+
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
   };
 
   return (

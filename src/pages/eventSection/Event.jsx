@@ -2,8 +2,10 @@ import BottomMenu from "../../components/BottomMenu";
 import { useState } from "react";
 import styles from "./Event.module.css";
 import { FaArrowAltCircleLeft, FaArrowAltCircleRight } from "react-icons/fa";
+import { useContextUser } from "../../store/context/UserContext";
 
 function Event() {
+  const { user, DEFAULT_AVATAR } = useContextUser()
   const [currentDate, setCurrentDate] = useState(new Date());
     const [selectedDay, setSelectedDay] = useState(null);
   const months = [
@@ -66,10 +68,10 @@ function Event() {
         
           <div className={styles.avatarWrapper}>
             <img
-              src="https://i.pravatar.cc/150?img=32"
-              alt="avatar"
-              className={styles.avatar}
-            />
+             src={user.avatar ?? DEFAULT_AVATAR}
+             alt="Avatar do usuário" 
+             className={styles.avatar}
+                  />
           </div>
           
        

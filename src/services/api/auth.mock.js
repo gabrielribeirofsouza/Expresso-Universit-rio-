@@ -11,7 +11,8 @@ export const usersMock = [
     cidadeDestino: 'Recife',
     matricula: 2222,
     validade: '31/12/2050',
-    statusUser: true
+    statusUser: true,
+    avatar: null 
   },
   {
     id: 2,
@@ -25,6 +26,7 @@ export const usersMock = [
     cidadeDestino: 'Camaragibe',
     matricula: 1212,
     validade: '31/12/2030',
-    statusUser: false
+    statusUser: false,
+    avatar: null 
   }
 ]

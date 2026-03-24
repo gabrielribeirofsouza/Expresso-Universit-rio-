@@ -1,10 +1,12 @@
 import BottomMenu from '../../components/BottomMenu'
 import { useAuth } from '../../store/context/AuthContext'
+import { useContextUser } from '../../store/context/UserContext'
 import styles from './Home.module.css'
 import { FaUniversity, FaGraduationCap, FaSun, FaMapMarkerAlt } from 'react-icons/fa'
 
 function Home() {
-    const { user } = useAuth()
+    const { user, DEFAULT_AVATAR } = useContextUser()
+  
   return (
     <div className={styles.container}>
       {/* Card principal */}
@@ -12,14 +14,14 @@ function Home() {
         {/* Avatar */}
         <div className={styles.avatarWrapper}>
           <img
-            src="https://i.pravatar.cc/150?img=32"
+            src={user.avatar ?? DEFAULT_AVATAR}
             alt="Avatar do usuário" 
             className={styles.avatar}
           />
         </div>
 
         {/* Nome */}
-        <h1 className={styles.userName}>{user.name.toUpperCase()}</h1>
+        <h1 className={styles.userName}>{user.name}</h1>
 
         {/* Status */}
         <span className={styles.status}>{user.statusUser}</span>

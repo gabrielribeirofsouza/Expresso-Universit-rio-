@@ -20,7 +20,7 @@ export function AuthProvider({ children }) {
       const response = await loginService({ cpf, password })
 
       // response.data vem do mock (ou API real futuramente)
-      setUser(response.data) // valida response
+      setUser(response.data) 
       console.log(response.status)
       return true
     } catch (err) {
